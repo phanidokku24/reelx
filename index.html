@@ -1,0 +1,743 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REELX | Next Generation Social Media</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #090910;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+header {
+    height: 70px;
+    background: #11111c;
+    border-bottom: 1px solid #29283a;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4%;
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: #a855f7;
+}
+
+.search {
+    width: 320px;
+    background: #202031;
+    padding: 12px 17px;
+    border-radius: 25px;
+}
+
+.search input {
+    width: 100%;
+    color: white;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.search input::placeholder {
+    color: #aaa;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.create-btn {
+    background: linear-gradient(120deg,#9333ea,#6366f1);
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 9px;
+    font-weight: bold;
+}
+
+.profile-icon {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(120deg,#9333ea,#ec4899);
+    font-weight: bold;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 210px minmax(0,650px) 250px;
+    justify-content: center;
+    gap: 25px;
+    padding: 95px 20px 40px;
+}
+
+.sidebar {
+    position: sticky;
+    top: 95px;
+    height: fit-content;
+}
+
+.sidebar a {
+    display: flex;
+    gap: 15px;
+    padding: 16px;
+    color: #b9b6c9;
+    text-decoration: none;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    font-size: 15px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #261638;
+    color: #c084fc;
+}
+
+.main {
+    min-width: 0;
+}
+
+.welcome {
+    background: linear-gradient(120deg,#291343,#18182f);
+    padding: 30px;
+    border: 1px solid #49315e;
+    border-radius: 18px;
+    margin-bottom: 28px;
+}
+
+.welcome small {
+    color: #c084fc;
+    letter-spacing: 2px;
+}
+
+.welcome h1 {
+    font-size: 30px;
+    margin: 13px 0;
+}
+
+.welcome h1 span {
+    color: #c084fc;
+}
+
+.welcome p {
+    color: #b7b1c6;
+    font-size: 14px;
+}
+
+.stories {
+    margin-bottom: 30px;
+}
+
+.heading {
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.heading span {
+    color: #c084fc;
+}
+
+.story-list {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    padding: 5px 2px 12px;
+}
+
+.story {
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 12px;
+    color: #bbb;
+}
+
+.story img,
+.story-add {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    object-fit: cover;
+    padding: 3px;
+    border: 2px solid #a855f7;
+    margin-bottom: 8px;
+}
+
+.story-add {
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    color: #c084fc;
+    background: #21152f;
+    border-style: dashed;
+}
+
+.post {
+    background: #14141f;
+    border: 1px solid #29283a;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 28px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+}
+
+.user-image {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(120deg,#9333ea,#ec4899);
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+.user-info strong {
+    font-size: 14px;
+}
+
+.user-info p {
+    color: #999;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.more {
+    margin-left: auto;
+    color: white;
+    background: transparent;
+    border: none;
+}
+
+.video {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    background: black;
+}
+
+.video video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.hashtags {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    padding: 8px 12px;
+    background: #0009;
+    border-radius: 20px;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    padding: 15px;
+    flex-wrap: wrap;
+}
+
+.actions button {
+    background: transparent;
+    border: none;
+    color: #ddd;
+    font-size: 14px;
+}
+
+.actions button:hover {
+    color: #c084fc;
+}
+
+.actions .liked {
+    color: #ff4d85;
+}
+
+.actions .saved {
+    color: #c084fc;
+}
+
+.caption {
+    padding: 0 15px 17px;
+    color: #bbb;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.caption strong {
+    color: white;
+}
+
+.right-panel {
+    position: sticky;
+    top: 95px;
+    height: fit-content;
+}
+
+.creator-card {
+    background: #171724;
+    border: 1px solid #302c42;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+}
+
+.creator-card h3 {
+    font-size: 15px;
+    margin: 12px 0 7px;
+}
+
+.creator-card p {
+    color: #999;
+    font-size: 12px;
+}
+
+.suggestion-heading {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.suggestion-heading a {
+    color: #c084fc;
+    text-decoration: none;
+}
+
+.person {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.person-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.person-info strong {
+    font-size: 11px;
+}
+
+.person-info p {
+    font-size: 10px;
+    color: #999;
+    margin-top: 5px;
+}
+
+.follow-btn {
+    background: transparent;
+    border: none;
+    color: #c084fc;
+    font-size: 12px;
+}
+
+.footer {
+    color: #777;
+    font-size: 11px;
+    line-height: 2;
+    margin-top: 35px;
+}
+
+.footer strong {
+    color: #a855f7;
+}
+
+.empty {
+    color: #aaa;
+    text-align: center;
+    padding: 25px;
+}
+
+@media(max-width:1050px) {
+    .layout {
+        grid-template-columns: 180px minmax(0,650px);
+    }
+
+    .right-panel {
+        display: none;
+    }
+}
+
+@media(max-width:650px) {
+    header {
+        height: 62px;
+        padding: 0 14px;
+    }
+
+    .logo {
+        font-size: 23px;
+    }
+
+    .search {
+        display: none;
+    }
+
+    .header-right {
+        gap: 10px;
+    }
+
+    .create-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+
+    .layout {
+        display: block;
+        padding: 82px 12px 85px;
+    }
+
+    .sidebar {
+        position: fixed;
+        z-index: 99;
+        top: auto;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 62px;
+        background: #11111c;
+        border-top: 1px solid #29283a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .sidebar nav {
+        display: flex;
+        width: 100%;
+        justify-content: space-around;
+    }
+
+    .sidebar a {
+        margin: 0;
+        padding: 10px;
+        font-size: 20px;
+    }
+
+    .sidebar a span {
+        display: none;
+    }
+
+    .welcome {
+        padding: 22px;
+    }
+
+    .welcome h1 {
+        font-size: 24px;
+    }
+
+    .video {
+        height: 390px;
+    }
+
+    .actions {
+        gap: 12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">REEL<span>X</span></div>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search creators and videos...">
+    </div>
+
+    <div class="header-right">
+        <button class="create-btn"
+        onclick="alert('Video upload will be added in the next phase!')">
+        + Create
+        </button>
+        <div class="profile-icon">P</div>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+<nav>
+<a href="#home" class="active">⌂ <span>Home</span></a>
+<a href="#reels">▶ <span>Reels</span></a>
+<a href="#explore">◈ <span>Explore</span></a>
+<a href="#messages">✉ <span>Messages</span></a>
+<a href="#notifications">♡ <span>Notifications</span></a>
+<a href="#profile">♙ <span>Profile</span></a>
+</nav>
+</aside>
+
+<main class="main" id="home">
+
+<section class="welcome">
+<small>WELCOME TO REELX</small>
+<h1>Discover your <span>next vibe.</span></h1>
+<p>Create videos. Meet creators. Share your world.</p>
+</section>
+
+<section class="stories">
+<h2 class="heading">Stories <span>● LIVE</span></h2>
+
+<div class="story-list">
+
+<div class="story">
+<div class="story-add">+</div>
+<p>Your story</p>
+</div>
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Ava">
+<p>Ava</p>
+</div>
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100" alt="Ryan">
+<p>Ryan</p>
+</div>
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1531123897727-8f129e1688ce?w=100" alt="Mia">
+<p>Mia</p>
+</div>
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100" alt="Alex">
+<p>Alex</p>
+</div>
+
+<div class="story">
+<img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=100" alt="Sara">
+<p>Sara</p>
+</div>
+
+</div>
+</section>
+
+<section id="reels">
+<h2 class="heading">For You <span>✦</span></h2>
+
+<article class="post" data-search="nature travel mountains adventure">
+
+<div class="post-header">
+<div class="user-image">J</div>
+<div class="user-info">
+<strong>john_explorer</strong>
+<p>2 hours ago · Travel</p>
+</div>
+<button class="more">•••</button>
+</div>
+
+<div class="video">
+<video controls muted loop playsinline
+poster="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=900">
+<source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+</video>
+<div class="hashtags">#Nature #Adventure</div>
+</div>
+
+<div class="actions">
+<button class="like-btn">♡ <span>2.4K</span></button>
+<button>▢ 186</button>
+<button onclick="sharePost()">↗ Share</button>
+<button class="save-btn">♧ Save</button>
+</div>
+
+<p class="caption">
+<strong>john_explorer</strong>
+Discover the beauty of the world. Every journey tells a story! 🌍
+</p>
+
+</article>
+
+<article class="post" data-search="technology future innovation">
+
+<div class="post-header">
+<div class="user-image">M</div>
+<div class="user-info">
+<strong>mike_creates</strong>
+<p>5 hours ago · Technology</p>
+</div>
+<button class="more">•••</button>
+</div>
+
+<div class="video">
+<video controls muted loop playsinline
+poster="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900">
+<source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4" type="video/mp4">
+</video>
+<div class="hashtags">#Technology #Future</div>
+</div>
+
+<div class="actions">
+<button class="like-btn">♡ <span>1.8K</span></button>
+<button>▢ 94</button>
+<button onclick="sharePost()">↗ Share</button>
+<button class="save-btn">♧ Save</button>
+</div>
+
+<p class="caption">
+<strong>mike_creates</strong>
+Welcome to the future. What an amazing world! 🚀
+</p>
+
+</article>
+
+<p class="empty" id="noResults" hidden>
+No videos found.
+</p>
+
+</section>
+</main>
+
+<aside class="right-panel">
+
+<div class="creator-card">
+<div class="profile-icon">P</div>
+<h3>Welcome, Creator!</h3>
+<p>Build your REELX identity.</p>
+</div>
+
+<div class="suggestion-heading">
+<strong>Suggested for you</strong>
+<a href="#explore">See all</a>
+</div>
+
+<div class="person">
+<div class="user-image">A</div>
+<div class="person-info">
+<strong>alex_creator</strong>
+<p>Digital creator</p>
+</div>
+<button class="follow-btn">Follow</button>
+</div>
+
+<div class="person">
+<div class="user-image">S</div>
+<div class="person-info">
+<strong>sarah_vibes</strong>
+<p>Video creator</p>
+</div>
+<button class="follow-btn">Follow</button>
+</div>
+
+<div class="person">
+<div class="user-image">R</div>
+<div class="person-info">
+<strong>rahul_tech</strong>
+<p>Technology</p>
+</div>
+<button class="follow-btn">Follow</button>
+</div>
+
+<div class="footer">
+About · Privacy · Terms · Help
+<br>
+© 2026 REELX
+<br>
+<strong>CREATE. SHARE. CONNECT.</strong>
+</div>
+
+</aside>
+</div>
+
+<script>
+document.querySelectorAll(".like-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        const count = button.querySelector("span");
+        const liked = button.classList.toggle("liked");
+
+        button.firstChild.textContent = liked ? "♥ " : "♡ ";
+
+        if (count) {
+            let number = parseFloat(count.textContent);
+            count.textContent = (number + (liked ? 0.1 : -0.1)).toFixed(1) + "K";
+        }
+    });
+});
+
+document.querySelectorAll(".save-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        const saved = button.classList.toggle("saved");
+        button.textContent = saved ? "✓ Saved" : "♧ Save";
+    });
+});
+
+document.querySelectorAll(".follow-btn").forEach(button => {
+    button.addEventListener("click", () => {
+        button.textContent =
+        button.textContent === "Follow" ? "Following" : "Follow";
+    });
+});
+
+function sharePost() {
+    if (navigator.share) {
+        navigator.share({
+            title: "REELX",
+            text: "Discover this video on REELX!"
+        });
+    } else {
+        alert("Share this video with your friends on REELX!");
+    }
+}
+
+document.getElementById("searchInput").addEventListener("input", function() {
+    const query = this.value.toLowerCase();
+    const posts = document.querySelectorAll(".post");
+    let found = 0;
+
+    posts.forEach(post => {
+        const match = post.dataset.search.includes(query);
+        post.style.display = match ? "" : "none";
+        if (match) found++;
+    });
+
+    document.getElementById("noResults").hidden = found !== 0;
+});
+</script>
+
+</body>
+</html>
